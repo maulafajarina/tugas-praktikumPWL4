@@ -11,11 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('bookshelves', function (Blueprint $table) {
-            $table->id();
-            $table->string('code');
-            $table->string('name');
-            $table->timestamps();
+    Schema::create('bookshelves', function (Blueprint $table) {
+           $table->id();
+           $table->string('code', 10);
+           $table->string('name');
         });
     }
 

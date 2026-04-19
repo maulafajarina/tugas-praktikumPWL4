@@ -12,11 +12,17 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('loans', function (Blueprint $table) {
-            $table->id();
-            $table->string('user_npm');
+         $table->id();
             $table->date('loan_at');
-            $table->date('return_at');
+            $table->date('return_at')->nullable();
             $table->timestamps();
+
+            $table->integer('user_npm');
+
+            $table->foreign('user_npm')
+                  ->references('npm')
+                  ->on('users')
+                  ->cascadeOnDelete();
         });
     }
 
